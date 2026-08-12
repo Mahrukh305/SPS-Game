@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ==============================
+         BASIC META INFORMATION
+    =============================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="A modern and interactive Stone Paper Scissors game."
+    >
+
+    <meta
+        name="author"
+        content="Mahrukh"
+    >
+
+    <title>Stone • Paper • Scissors</title>
+
+
+    <!-- ==============================
+         GOOGLE FONT
+    =============================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- ==============================
+         ICONS
+    =============================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- ==============================
+         CSS
+    =============================== -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         BACKGROUND DECORATION
+    ====================================== -->
+
+    <div class="background">
+
+        <div class="glow glow-one"></div>
+
+        <div class="glow glow-two"></div>
+
+        <div class="glow glow-three"></div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         MAIN APP
+    ====================================== -->
+
+    <main class="app">
+
+
+        <!-- =================================
+             NAVBAR
+        ================================== -->
+
+        <nav class="navbar">
+
+
+            <!-- Logo -->
+
+            <a href="index.html" class="logo">
+
+                <span class="logo-icon">
+                    <i class="fa-solid fa-hand-fist"></i>
+                </span>
+
+                <span class="logo-text">
+                    S<span>P</span>S
+                </span>
+
+            </a>
+
+
+            <!-- Navigation -->
+
+            <div class="nav-actions">
+
+                <button
+                    id="themeToggle"
+                    class="icon-button"
+                    type="button"
+                    aria-label="Change theme"
+                    title="Change theme"
+                >
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+
+                <a
+                    href="pages/about.html"
+                    class="about-button"
+                >
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <span>About</span>
+
+                </a>
+
+            </div>
+
+        </nav>
+
+
+
+        <!-- =================================
+             HERO SECTION
+        ================================== -->
+
+        <section class="hero">
+
+
+            <div class="hero-badge">
+
+                <span class="status-dot"></span>
+
+                <span>GAME READY</span>
+
+            </div>
+
+
+            <h1>
+
+                Stone
+                <span>Paper</span>
+                Scissors
+
+            </h1>
+
+
+            <p>
+
+                Challenge the computer, build your streak,
+                and become the ultimate champion.
+
+            </p>
+
+
+        </section>
+
+
+
+        <!-- =================================
+             GAME MODE
+        ================================== -->
+
+        <section class="mode-section">
+
+            <div class="mode-label">
+
+                <span>
+                    <i class="fa-solid fa-trophy"></i>
+                    Game Mode
+                </span>
+
+            </div>
+
+
+            <div class="mode-selector">
+
+                <button
+                    class="mode-button active"
+                    data-mode="classic"
+                    type="button"
+                >
+
+                    <i class="fa-solid fa-infinity"></i>
+
+                    <span>Classic</span>
+
+                    <small>Endless</small>
+
+                </button>
+
+
+                <button
+                    class="mode-button"
+                    data-mode="best5"
+                    type="button"
+                >
+
+                    <i class="fa-solid fa-medal"></i>
+
+                    <span>Best of 5</span>
+
+                    <small>First to 3</small>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             SCOREBOARD
+        ================================== -->
+
+        <section class="scoreboard">
+
+
+            <!-- Player -->
+
+            <div class="score-player player-score-card">
+
+                <div class="player-avatar">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+
+                <div class="player-info">
+
+                    <span class="player-name">
+                        YOU
+                    </span>
+
+                    <span class="player-status">
+                        PLAYER
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="playerScore"
+                    class="score"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+
+            <!-- Center -->
+
+            <div class="score-center">
+
+                <div class="versus">
+                    VS
+                </div>
+
+
+                <div class="round-info">
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                    <span id="roundText">
+                        Round 1
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Computer -->
+
+            <div class="score-player computer-score-card">
+
+                <div class="player-info">
+
+                    <span class="player-name">
+                        COMPUTER
+                    </span>
+
+                    <span class="player-status">
+                        AI PLAYER
+                    </span>
+
+                </div>
+
+
+                <div class="computer-avatar">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                </div>
+
+
+                <div
+                    id="computerScore"
+                    class="score"
+                >
+                    0
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             STREAK
+        ================================== -->
+
+        <section class="streak-container">
+
+            <div class="streak-icon">
+
+                <i class="fa-solid fa-fire"></i>
+
+            </div>
+
+
+            <div class="streak-info">
+
+                <span>
+                    WIN STREAK
+                </span>
+
+                <strong id="streak">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="streak-message" id="streakMessage">
+
+                Start your winning streak!
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             BATTLE AREA
+        ================================== -->
+
+        <section class="battle-area">
+
+
+            <!-- PLAYER SIDE -->
+
+            <div class="battle-side player-side">
+
+                <div class="battle-label">
+
+                    <span class="label-dot player-dot"></span>
+
+                    YOUR MOVE
+
+                </div>
+
+
+                <div
+                    id="playerBattleChoice"
+                    class="battle-choice"
+                >
+
+                    <div class="question-mark">
+
+                        <i class="fa-solid fa-question"></i>
+
+                    </div>
+
+                </div>
+
+
+                <span
+                    id="playerChoiceName"
+                    class="choice-result-name"
+                >
+                    Waiting...
+                </span>
+
+            </div>
+
+
+
+            <!-- CENTER -->
+
+            <div class="battle-center">
+
+
+                <!-- Countdown -->
+
+                <div
+                    id="countdown"
+                    class="countdown hidden"
+                >
+                    3
+                </div>
+
+
+                <div class="battle-vs">
+
+                    <span>VS</span>
+
+                </div>
+
+
+                <div
+                    id="resultBadge"
+                    class="result-badge"
+                >
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                    <span id="resultText">
+                        Make your move
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- COMPUTER SIDE -->
+
+            <div class="battle-side computer-side">
+
+                <div class="battle-label">
+
+                    COMPUTER MOVE
+
+                    <span class="label-dot computer-dot"></span>
+
+                </div>
+
+
+                <div
+                    id="computerBattleChoice"
+                    class="battle-choice computer-choice"
+                >
+
+                    <div class="question-mark">
+
+                        <i class="fa-solid fa-question"></i>
+
+                    </div>
+
+                </div>
+
+
+                <span
+                    id="computerChoiceName"
+                    class="choice-result-name"
+                >
+                    Waiting...
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             RESULT MESSAGE
+        ================================== -->
+
+        <section class="result-section">
+
+
+            <div
+                id="resultIcon"
+                class="result-icon"
+            >
+
+                <i class="fa-solid fa-hand-pointer"></i>
+
+            </div>
+
+
+            <div class="result-content">
+
+                <h2 id="resultTitle">
+                    Make Your Move!
+                </h2>
+
+                <p id="resultMessage">
+
+                    Choose one of the three options below
+                    to start the battle.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             CHOICES
+        ================================== -->
+
+        <section class="choices-section">
+
+
+            <div class="choices-heading">
+
+                <h3>
+                    Choose Your Weapon
+                </h3>
+
+                <span>
+                    Tap a card to play
+                </span>
+
+            </div>
+
+
+
+            <div class="choices">
+
+
+                <!-- STONE -->
+
+                <button
+                    class="choice-card stone-card"
+                    data-choice="stone"
+                    type="button"
+                >
+
+                    <div class="choice-card-glow"></div>
+
+
+                    <div class="choice-icon">
+
+                        <i class="fa-solid fa-hand-back-fist"></i>
+
+                    </div>
+
+
+                    <div class="choice-details">
+
+                        <strong>
+                            Stone
+                        </strong>
+
+                        <span>
+                            Rock
+                        </span>
+
+                    </div>
+
+
+                    <div class="choice-key">
+                        1
+                    </div>
+
+                </button>
+
+
+
+                <!-- PAPER -->
+
+                <button
+                    class="choice-card paper-card"
+                    data-choice="paper"
+                    type="button"
+                >
+
+                    <div class="choice-card-glow"></div>
+
+
+                    <div class="choice-icon">
+
+                        <i class="fa-solid fa-hand"></i>
+
+                    </div>
+
+
+                    <div class="choice-details">
+
+                        <strong>
+                            Paper
+                        </strong>
+
+                        <span>
+                            Cover
+                        </span>
+
+                    </div>
+
+
+                    <div class="choice-key">
+                        2
+                    </div>
+
+                </button>
+
+
+
+                <!-- SCISSORS -->
+
+                <button
+                    class="choice-card scissors-card"
+                    data-choice="scissors"
+                    type="button"
+                >
+
+                    <div class="choice-card-glow"></div>
+
+
+                    <div class="choice-icon">
+
+                        <i class="fa-solid fa-hand-scissors"></i>
+
+                    </div>
+
+
+                    <div class="choice-details">
+
+                        <strong>
+                            Scissors
+                        </strong>
+
+                        <span>
+                            Cut
+                        </span>
+
+                    </div>
+
+
+                    <div class="choice-key">
+                        3
+                    </div>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             GAME CONTROLS
+        ================================== -->
+
+        <section class="game-controls">
+
+
+            <button
+                id="newGameButton"
+                class="new-game-button"
+                type="button"
+            >
+
+                <i class="fa-solid fa-rotate"></i>
+
+                <span>
+                    New Game
+                </span>
+
+            </button>
+
+
+            <button
+                id="resetButton"
+                class="reset-button"
+                type="button"
+            >
+
+                <i class="fa-solid fa-trash-can"></i>
+
+                Reset Score
+
+            </button>
+
+        </section>
+
+
+
+        <!-- =================================
+             STATISTICS
+        ================================== -->
+
+        <section class="statistics">
+
+
+            <div class="statistics-header">
+
+                <div>
+
+                    <span class="section-mini-label">
+                        YOUR PERFORMANCE
+                    </span>
+
+                    <h3>
+                        Game Statistics
+                    </h3>
+
+                </div>
+
+
+                <i class="fa-solid fa-chart-simple"></i>
+
+            </div>
+
+
+
+            <div class="statistics-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-gamepad"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Games
+                        </span>
+
+                        <strong id="gamesPlayed">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon win-icon">
+
+                        <i class="fa-solid fa-trophy"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Wins
+                        </span>
+
+                        <strong id="totalWins">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon lose-icon">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Losses
+                        </span>
+
+                        <strong id="totalLosses">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon draw-icon">
+
+                        <i class="fa-solid fa-equals"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Draws
+                        </span>
+
+                        <strong id="totalDraws">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Win Rate -->
+
+            <div class="win-rate">
+
+                <div class="win-rate-top">
+
+                    <span>
+                        Win Rate
+                    </span>
+
+                    <strong id="winRate">
+                        0%
+                    </strong>
+
+                </div>
+
+
+                <div class="progress-bar">
+
+                    <div
+                        id="winProgress"
+                        class="progress"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             FOOTER
+        ================================== -->
+
+        <footer class="footer">
+
+            <div class="footer-left">
+
+                <span class="footer-dot"></span>
+
+                <span>
+                    Ready to play
+                </span>
+
+            </div>
+
+
+            <div class="footer-center">
+
+                <span>
+                    Built with
+                </span>
+
+                <i class="fa-solid fa-heart"></i>
+
+                <span>
+                    using HTML • CSS • JavaScript
+                </span>
+
+            </div>
+
+
+            <div class="footer-right">
+
+                <span>
+                    © 2026 SPS
+                </span>
+
+            </div>
+
+        </footer>
+
+
+    </main>
+
+
+
+    <!-- =====================================
+         GAME OVER MODAL
+    ====================================== -->
+
+    <div
+        id="gameOverModal"
+        class="modal hidden"
+    >
+
+        <div class="modal-overlay"></div>
+
+
+        <div class="modal-content">
+
+
+            <button
+                id="closeModal"
+                class="close-modal"
+                type="button"
+                aria-label="Close"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+            <div
+                id="modalIcon"
+                class="modal-icon"
+            >
+
+                <i class="fa-solid fa-trophy"></i>
+
+            </div>
+
+
+            <span class="modal-label">
+                GAME OVER
+            </span>
+
+
+            <h2 id="modalTitle">
+                You Win!
+            </h2>
+
+
+            <p id="modalMessage">
+                Congratulations! You defeated the computer.
+            </p>
+
+
+            <div class="modal-score">
+
+                <div>
+
+                    <span>
+                        YOU
+                    </span>
+
+                    <strong id="modalPlayerScore">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="modal-score-divider">
+                    :
+                </div>
+
+
+                <div>
+
+                    <span>
+                        COMPUTER
+                    </span>
+
+                    <strong id="modalComputerScore">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="modalNewGame"
+                class="modal-button"
+                type="button"
+            >
+
+                <i class="fa-solid fa-play"></i>
+
+                Play Again
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
